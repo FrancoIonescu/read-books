@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cititor PDF Adaptiv</title>
+    <style>
+        :root {
+            --bg-color: #f4f4f9;
+            --header-bg: #2c3e50;
+            --text-color: white;
+        }
+        body, html {
+            margin: 0; padding: 0; height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+        }
+        .container {
+            display: flex; flex-direction: column; height: 100vh;
+        }
+        header {
+            background: var(--header-bg);
+            color: var(--text-color);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+        .upload-btn {
+            background: #27ae60;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        .upload-btn:hover { background: #2ecc71; }
+        input[type="file"] { display: none; }
+        
+        iframe {
+            flex-grow: 1;
+            border: none;
+            width: 100%;
+            background: white;
+        }
+        @media (max-width: 600px) {
+            header { flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <span id="file-name">📚 Cititorul meu</span>
+            <label class="upload-btn">
+                Încarcă PDF nou
+                <input type="file" id="pdf-upload" accept="application/pdf">
+            </label>
+        </header>
+        
+        <iframe id="viewer" src="carte.pdf"></iframe>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('pdf-upload');
+        const viewer = document.getElementById('viewer');
+        const fileNameLabel = document.getElementById('file-name');
+
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file && file.type === "application/pdf") {
+                const fileURL = URL.createObjectURL(file);
+                
+                viewer.src = fileURL;
+                fileNameLabel.textContent = `📖 ${file.name}`;
+            } else {
+                alert("Te rog selectează un fișier PDF valid.");
+            }
+        });
+    </script>
+</body>
+</html>
